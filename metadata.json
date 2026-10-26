@@ -1,0 +1,6 @@
+{
+  "name": "RumaBaca",
+  "description": "Suaka membaca tenang dan ramah: e-book berlisensi, pencatatan buku fisik, dan reading room hening komunitas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

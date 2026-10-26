@@ -1,0 +1,499 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RumaBaca — Reading Room Discovery</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Google Fonts: Newsreader & Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration verbatim as defined -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#727972",
+            "secondary-fixed": "#d0e9d0",
+            "on-surface-variant": "#424843",
+            "inverse-on-surface": "#e6f4e8",
+            "primary-container": "#365843",
+            "on-background": "#121e17",
+            "primary": "#1f412d",
+            "on-tertiary-container": "#ffb371",
+            "on-primary-container": "#a7cdb2",
+            "surface-container-high": "#deece0",
+            "surface-container": "#e4f1e5",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "background": "#effdf1",
+            "on-surface": "#121e17",
+            "tertiary": "#5a2f00",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed": "#ffdcc2",
+            "on-primary-fixed-variant": "#2c4e39",
+            "on-tertiary-fixed": "#2e1500",
+            "surface-dim": "#d0ded2",
+            "on-tertiary": "#ffffff",
+            "surface": "#effdf1",
+            "primary-fixed": "#c5ecd0",
+            "surface-container-highest": "#d8e6da",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed-dim": "#ffb77a",
+            "secondary": "#4e6450",
+            "on-primary-fixed": "#002111",
+            "inverse-surface": "#27332b",
+            "on-secondary-fixed": "#0b2011",
+            "tertiary-container": "#7b4200",
+            "on-error-container": "#93000a",
+            "surface-tint": "#436650",
+            "secondary-container": "#d0e9d0",
+            "inverse-primary": "#aacfb5",
+            "on-secondary-container": "#546a56",
+            "secondary-fixed-dim": "#b4cdb5",
+            "on-error": "#ffffff",
+            "outline-variant": "#c1c8c1",
+            "primary-fixed-dim": "#aacfb5",
+            "surface-bright": "#effdf1",
+            "on-tertiary-fixed-variant": "#6d3a00",
+            "surface-variant": "#d8e6da",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#e9f7eb",
+            "on-secondary-fixed-variant": "#364c3a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-tablet": "2rem",
+            "space-lg": "1.5rem",
+            "margin-mobile": "1.25rem",
+            "gutter-mobile": "1rem",
+            "space-xl": "2.5rem",
+            "space-sm": "0.5rem",
+            "margin": "3rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "display-mobile": ["Newsreader"],
+            "headline-sm": ["Newsreader"],
+            "display": ["Newsreader"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "reading-body-lg": ["Newsreader"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Newsreader"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Newsreader"],
+            "headline-lg": ["Newsreader"],
+            "label-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "display-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "500" }],
+            "display": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400" }],
+            "reading-body-lg": ["20px", { "lineHeight": "32px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "body-md": ["15px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0.005em", "fontWeight": "400" }],
+            "headline-md": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background-color: rgba(54, 88, 67, 0.15);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col font-body-md selection:bg-secondary-fixed selection:text-primary">
+<!-- ================= DESKTOP SIDEBAR ================= -->
+<!-- Conforms to SideNavBar in JSON: Reading Room is ACTIVE -->
+<aside class="hidden md:flex flex-col h-screen fixed left-0 top-0 z-40 bg-surface-container-low border-r border-outline-variant/30 h-screen w-64 justify-between py-6 px-4 shadow-sm">
+<div class="flex flex-col gap-6">
+<!-- Header Brand -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container shadow-sm">
+<span class="material-symbols-outlined" data-icon="cottage">cottage</span>
+</div>
+<div class="flex flex-col">
+<span class="text-headline-sm font-headline-sm font-bold text-primary tracking-tight">RumaBaca</span>
+<span class="text-label-sm font-label-sm text-secondary">Cozy Reading Space</span>
+</div>
+</div>
+<!-- Quick CTA -->
+<button class="w-full bg-primary text-on-primary py-2.5 px-4 rounded-xl text-label-md font-label-md flex items-center justify-center gap-2 shadow-sm hover:bg-primary-container transition-colors duration-150 active:scale-[0.98]">
+<span class="material-symbols-outlined text-[18px]" data-icon="menu_book">menu_book</span>
+        Mulai Sesi Membaca
+      </button>
+<!-- Nav Tabs -->
+<nav class="flex flex-col gap-1.5 mt-1">
+<!-- Beranda -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface font-normal transition-colors hover:bg-surface-container duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-secondary" data-icon="cottage">cottage</span>
+<span class="text-label-md font-label-md">Beranda</span>
+</a>
+<!-- Book Library -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface font-normal transition-colors hover:bg-surface-container duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-secondary" data-icon="local_library">local_library</span>
+<span class="text-label-md font-label-md">Book Library</span>
+</a>
+<!-- Reading Room (ACTIVE) -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-on-primary font-semibold shadow-sm active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-on-primary" data-icon="menu_book" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="text-label-md font-label-md">Reading Room</span>
+</a>
+<!-- Reading Tracker -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface font-normal transition-colors hover:bg-surface-container duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-secondary" data-icon="auto_graph">auto_graph</span>
+<span class="text-label-md font-label-md">Reading Tracker</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="flex flex-col gap-2 pt-4 border-t border-outline-variant/30">
+<div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-surface-container/60 text-secondary">
+<span class="material-symbols-outlined text-[18px] text-tertiary-container" data-icon="lightbulb">lightbulb</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant leading-tight">Tip: Baca 15 menit per hari</span>
+</div>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-secondary" data-icon="settings">settings</span>
+<span class="text-label-md font-label-md">Pengaturan</span>
+</a>
+</div>
+</aside>
+<!-- ================= MAIN VIEWPORT CONTAINER ================= -->
+<div class="flex-1 md:pl-64 flex flex-col min-h-screen">
+<!-- TopNavBar (JSON Conforming) -->
+<header class="flex justify-between items-center w-full px-6 py-3.5 sticky top-0 z-30 bg-surface/90 backdrop-blur-md border-b border-outline-variant/20">
+<!-- Search on Left -->
+<div class="flex items-center gap-3 w-full max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px]" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/50 text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all shadow-sm" placeholder="Cari room, buku, atau topik diskusi..." type="text">
+</div>
+</div>
+<!-- Right Trailing & Profile -->
+<div class="flex items-center gap-4">
+<!-- Notifications button -->
+<button aria-label="Notifikasi" class="relative p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[22px]" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-tertiary-container ring-2 ring-surface"></span>
+</button>
+<div class="h-6 w-px bg-outline-variant/40 hidden sm:block"></div>
+<!-- User Profile Pill -->
+<div class="flex items-center gap-3 pl-1 pr-2 py-1 rounded-full bg-surface-container-low hover:bg-surface-container transition-colors border border-outline-variant/30 cursor-pointer">
+<img class="w-8 h-8 rounded-full object-cover ring-1 ring-primary/20" data-alt="A candid profile portrait of an Indonesian young woman with gentle afternoon sunlight softly illuminating her face. She has round spectacles, an earthy dark-green linen shirt, and a thoughtful calm expression. The background displays warm wooden bookshelf edges in soft natural focus, matching an editorial literary aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVdaOX7iWI0H14v7Aqe2DmmPQ1L10x_NyCKbcllTj8feAgnIGRfEn9M0EkEWRXUUEfBlnmLjaXayw9NqET_nBcnWB1dPJu-Okl8iSfsWXmTEI1eWf3iKtyrLlP56vGQYQyykLZ-rIdmJKbRINZYwpFGulAtQS0qjhjjKe6WJyrHnApSGONUYRSYNtIeJ6Hb0a_BjSPIY-bsR3pSLFB9CJ92Ie0PQF4NrCsaRRHGgb2MYiQK5z0VUWs3w">
+<div class="flex flex-col pr-2 hidden sm:flex text-left">
+<span class="text-label-md font-label-md text-on-surface font-semibold">Amanda S.</span>
+<span class="text-label-sm font-label-sm text-secondary">Pembaca Santai</span>
+</div>
+</div>
+</div>
+</header>
+<!-- ================= MAIN CONTENT AREA ================= -->
+<main class="flex-1 px-4 sm:px-6 md:px-10 py-8 max-w-7xl w-full mx-auto pb-24 md:pb-12">
+<!-- Page Header & Action -->
+<div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-surface-container-high/60 border border-outline-variant/30 mb-6 text-label-sm font-label-sm text-secondary"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-tertiary" data-icon="info">info</span><span class=""><strong>Data Pratinjau Prototipe</strong> — Menampilkan simulasi 8 reading room komunal aktif dan terjadwal.</span></div><span class="text-outline font-medium hidden sm:inline">Suaka Tenang Non-Kompetitif</span></div><section class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+<div class="flex flex-col gap-1.5">
+<div class="inline-flex items-center gap-2 text-label-md font-label-md text-secondary font-medium tracking-wide">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="">Ruang Bersama</span>
+<span class="text-outline-variant">•</span>
+<span class="">Suaka Membaca Komunal</span>
+</div>
+<h1 class="text-headline-lg font-headline-lg text-primary tracking-tight">Reading Room</h1>
+<p class="text-body-md font-body-md text-on-surface-variant">Temukan teman membaca dan berbagi cerita dalam ruang tenang tanpa distraksi.</p>
+</div>
+<!-- Header Action Button -->
+<button class="self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-on-primary text-label-md font-label-md shadow-sm hover:bg-primary-container transition-all active:scale-95 duration-150">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+<span class="">Buat Room Baru</span>
+</button>
+</section>
+<!-- Filter, Tabs & Status Toggle Bar -->
+<section class="bg-surface-container-low rounded-2xl p-4 sm:p-5 border border-outline-variant/30 mb-8 shadow-sm flex flex-col gap-4"><div class="flex flex-col sm:flex-row items-center justify-between gap-4"><div class="relative w-full sm:w-80"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]" data-icon="search">search</span><input id="room-search-input" class="w-full pl-9 pr-3 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/40 text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Cari nama room atau judul buku..." type="text"></div><div class="flex items-center p-1 rounded-xl bg-surface-container-lowest border border-outline-variant/30 self-stretch sm:self-auto justify-center"><button id="toggle-active" class="px-3.5 py-1.5 rounded-lg bg-secondary-container text-on-secondary-container text-label-md font-label-md font-medium transition-all shadow-xs flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span><span class="">Aktif Saat Ini (5)</span></button><button id="toggle-scheduled" class="px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface text-label-md font-label-md font-medium transition-all flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-outline-variant"></span><span class="">Terjadwal (3)</span></button></div></div><div class="flex items-center gap-2 overflow-x-auto pb-1 pt-1 no-scrollbar border-t border-outline-variant/20"><button data-filter="all" class="filter-pill whitespace-nowrap px-4 py-2 rounded-full bg-primary text-on-primary text-label-md font-label-md shadow-xs transition-colors">Semua Room (8)</button><button data-filter="hening" class="filter-pill whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant hover:text-on-surface border border-outline-variant/30 text-label-md font-label-md transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-secondary" data-icon="volume_off">volume_off</span><span class="">Membaca Bersama (Hening) (5)</span></button><button data-filter="diskusi" class="filter-pill whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant hover:text-on-surface border border-outline-variant/30 text-label-md font-label-md transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-tertiary" data-icon="forum">forum</span><span class="">Diskusi &amp; Bedah Bab (3)</span></button></div></section>
+<!-- ================= ROOM CARDS GRID ================= -->
+<!-- Asymmetric Bento & Curated Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+<!-- CARD 1: Hening Pagi (Silent Reading - Featured / Span 2 on large for editorial pacing) -->
+<article class="lg:col-span-2 bg-surface-container-lowest rounded-2xl p-6 sm:p-7 border border-outline-variant/40 shadow-sm hover:shadow-md transition-shadow duration-200 flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1.5 h-full bg-primary-container"></div>
+<div>
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+<!-- Badge: Membaca Bersama • Hening -->
+<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-label-md font-label-md font-semibold">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="">Membaca Bersama • Hening</span>
+</span>
+<span class="text-label-sm font-label-sm text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+                25 menit fokus
+              </span>
+</div>
+<!-- Title & Book Reference -->
+<h2 class="text-headline-md font-headline-md text-primary mb-2 group-hover:text-primary-container transition-colors">
+              Hening Pagi: Filosofi Teras
+            </h2>
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-low/60 border border-outline-variant/20 mb-4 max-w-lg">
+<img class="w-10 h-14 object-cover rounded-md shadow-xs flex-shrink-0" data-alt="A clean close-up book cover of Filosofi Teras with a deep teal and cream design resting on a light linen wooden desk with natural soft shadows. Crisp typography is visible under gentle sunlit interior lighting, evoking stoic mindfulness and a calm reading atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsh2f49tTXBvvW28jzSCg888-CnZ4b07s4TeG7nxebaTT9GezSX5mz7rKVwK4_gfLcilM8M8d_ktO-xQcxJ1jLsCYz-cOhQMPgIZMDkXr-7ZH3wvMHYQufXhBPONS9uCi2xM8wZSK2tIzgwz5fCGjwqMQlUex3pVFm9t-pd79mTOwfEjcaZ_yxoOEfz6tlQhwBKdzEY1-MdUQUbFBenpEonZgUfsS5quZBYm7F3KClqDtzMXKXnlwyUw">
+<div class="flex flex-col">
+<span class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">Buku Terkait</span>
+<span class="text-label-lg font-label-lg text-on-surface font-semibold">Filosofi Teras — Henry Manampiring</span>
+</div>
+</div>
+<!-- Description -->
+<p class="text-body-md font-body-md text-on-surface-variant mb-6 leading-relaxed">
+              Sesi hening membaca mandiri bersama. Tanpa obrolan audio/video, fokus pada ritme membaca masing-masing selama 25 menit.
+            </p>
+</div>
+<!-- Bottom Meta & Actions -->
+<div class="pt-4 border-t border-outline-variant/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface font-semibold">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="groups">groups</span>
+<span class="">12 pembaca sedang aktif</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary mt-0.5">Aktivitas terkini: Amanda S. baru saja bergabung</span>
+</div>
+<div class="flex items-center gap-2 self-end sm:self-auto">
+<button class="px-4 py-2 rounded-xl text-label-md font-label-md text-secondary hover:text-on-surface hover:bg-surface-container transition-colors">
+                Detail Room
+              </button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-on-primary text-label-md font-label-md shadow-xs hover:bg-primary-container transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]" data-icon="menu_book">menu_book</span>
+<span class="">Gabung Sesi Membaca</span>
+</button>
+</div>
+</div>
+</article>
+<!-- CARD 2: Bedah Bab (Discussion) -->
+<article class="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/40 shadow-sm hover:shadow-md transition-shadow duration-200 flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-4">
+<!-- Badge: Diskusi • Refleksi Bab (warm terracotta tone) -->
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-semibold text-label-md font-label-md">
+<span class="material-symbols-outlined text-[15px]" data-icon="forum">forum</span>
+<span class="">Diskusi • Refleksi Bab</span>
+</span>
+<span class="text-label-sm font-label-sm text-secondary">Bab 1 &amp; 2</span>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-primary mb-2 group-hover:text-primary-container transition-colors">
+              Bedah Bab: Menjinakkan Emosi Diri
+            </h2>
+<div class="text-label-sm font-label-sm text-secondary mb-3 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-outline" data-icon="menu_book">menu_book</span>
+<span class="">Filosofi Teras — Henry Manampiring</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-5 line-clamp-3 leading-relaxed">
+              Ruang berbagi catatan refleksi Bab 1 &amp; 2. Pertukaran pikiran tenang mengenai dikotomi kendali dalam keseharian.
+            </p>
+</div>
+<div class="pt-4 border-t border-outline-variant/20 flex flex-col gap-3">
+<div class="flex items-center justify-between text-label-sm font-label-sm text-secondary">
+<span class="font-medium text-on-surface">8 anggota bergabung • 24 refleksi</span>
+<span class="">5 mnt lalu</span>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<button class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/60 text-primary text-label-md font-label-md hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="forum">forum</span>
+<span class="">Lihat Diskusi</span>
+</button>
+<button class="px-3 py-2 rounded-xl text-label-md font-label-md text-secondary hover:text-on-surface transition-colors" title="Detail Room">
+<span class="material-symbols-outlined text-[20px]" data-icon="info">info</span>
+</button>
+</div>
+</div>
+</article>
+<!-- CARD 3: Ruang Baca Malam (Silent Reading) -->
+<article class="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/40 shadow-sm hover:shadow-md transition-shadow duration-200 flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-label-md font-label-md font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="">Membaca Bersama • Hening</span>
+</span>
+<span class="text-label-sm font-label-sm text-secondary">Sesi Malam</span>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-primary mb-2 group-hover:text-primary-container transition-colors">
+              Ruang Baca Malam: Madilog &amp; Pemikiran Kritis
+            </h2>
+<div class="flex items-center gap-2.5 p-2 rounded-lg bg-surface-container-low/50 mb-3">
+<img class="w-7 h-10 object-cover rounded shadow-xs" data-alt="A vintage modernist book cover of Madilog by Tan Malaka resting flat against warm textured linen. Soft warm lamp light skims the cover texture, highlighting earthy green, deep ochre, and warm paper tones in a serene library environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyXaDd0gNtM2ElCUc7WQ5zpF-MAdxsC9dqfdw0n5MnIN_-BNJFwFXp6jAeAKrrIfMILtpwLSAD6pmEWPdPvAhaK1HLenZAqjIp4QZ-iTVZ7WJ2Hc308G1U9kwstF5afT2blALiid1w8zoVkbhMy3Paf6_eEx2k9Lx1iVQVkE5WxIwZAks-oJ0UsvmnlUtlcyvxJ6SvwDw2QKx8nJWAvb60nC4JuiCorQ8IPnmdf-NzQ6nf4NVscwTu4w">
+<span class="text-label-sm font-label-sm text-on-surface font-medium truncate">Madilog — Tan Malaka</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-4 leading-relaxed">
+              Sesi membaca malam yang tenang untuk karya klasik Tan Malaka. Masing-masing pembaca mencatat progres secara hening.
+            </p>
+</div>
+<div class="pt-4 border-t border-outline-variant/20 flex flex-col gap-3">
+<div class="flex items-center gap-1.5 text-label-sm font-label-sm text-secondary">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="check_circle">check_circle</span>
+<span class="font-medium text-on-surface">6 pembaca aktif</span>
+<span class="text-outline-variant">•</span>
+<span class="">Hening terjaga</span>
+</div>
+<button class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-primary text-on-primary text-label-md font-label-md hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="menu_book">menu_book</span>
+<span class="">Gabung Sesi Membaca</span>
+</button>
+</div>
+</article>
+<!-- CARD 4: Diskusi Sastra (Laut Bercerita) -->
+<article class="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/40 shadow-sm hover:shadow-md transition-shadow duration-200 flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-label-md font-label-md font-semibold">
+<span class="material-symbols-outlined text-[15px]" data-icon="auto_stories">auto_stories</span>
+<span class="">Diskusi • Resonansi Rasa</span>
+</span>
+<span class="text-label-sm font-label-sm text-secondary">Klub Buku</span>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-primary mb-2 group-hover:text-primary-container transition-colors">
+              Klub Buku: Menyelami Laut Bercerita
+            </h2>
+<div class="text-label-sm font-label-sm text-secondary mb-3 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-outline" data-icon="menu_book">menu_book</span>
+<span class="">Laut Bercerita — Leila S. Chudori</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-4 leading-relaxed">
+              Diskusi mingguan mengenai latar sejarah dan kekuatan narasi karakter Biru Laut dan Anaking dalam perspektif kemanusiaan.
+            </p>
+</div>
+<div class="pt-4 border-t border-outline-variant/20 flex flex-col gap-3">
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-secondary">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="forum">forum</span>
+<span class="font-medium text-on-surface">15 anggota</span>
+<span class="text-outline-variant">•</span>
+<span class="text-secondary font-medium">Diskusi aktif</span>
+</div>
+<button class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/60 text-primary text-label-md font-label-md hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="chat">chat</span>
+<span class="">Lihat Diskusi</span>
+</button>
+</div>
+</article>
+<!-- CARD 5: Suaka Akhir Pekan (Bacaan Bebas) -->
+<article class="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/40 shadow-sm hover:shadow-md transition-shadow duration-200 flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container text-secondary text-label-md font-label-md font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="">Membaca Bersama • Bebas Format</span>
+</span>
+<span class="text-label-sm font-label-sm text-secondary">Open Room</span>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-primary mb-2 group-hover:text-primary-container transition-colors">
+              Suaka Akhir Pekan: Bacaan Bebas
+            </h2>
+<div class="text-label-sm font-label-sm text-secondary mb-3 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-outline" data-icon="library_books">library_books</span>
+<span class="">Buku Pilihan Bebas (Fisik / Digital)</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-4 leading-relaxed">
+              Ruang membaca hening untuk buku apa pun yang sedang Anda nikmati akhir pekan ini. Temukan ritme damai bersama pembaca lain.
+            </p>
+</div>
+<div class="pt-4 border-t border-outline-variant/20 flex flex-col gap-3">
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="groups">groups</span>
+<span class="">19 pembaca aktif</span>
+</div>
+<button class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-primary text-on-primary text-label-md font-label-md hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="menu_book">menu_book</span>
+<span class="">Gabung Sesi Membaca</span>
+</button>
+</div>
+</article>
+</section>
+<!-- ================= EMPTY STATE PREVIEW ================= -->
+<section id="empty-state-container" class="hidden mb-12 rounded-2xl border border-dashed border-outline-variant/60 bg-surface-container-low/40 p-8 text-center flex flex-col items-center justify-center max-w-2xl mx-auto"><div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-secondary mb-3"><span class="material-symbols-outlined text-[24px]" data-icon="filter_alt_off">filter_alt_off</span></div><h3 class="text-headline-sm font-headline-sm text-primary mb-1">Tidak Ada Room Ditemukan</h3><p class="text-body-sm font-body-sm text-on-surface-variant max-w-md mb-5 leading-relaxed">Tidak ada reading room yang sesuai dengan kriteria pencarian atau filter saat ini. Anda dapat menyetel ulang filter atau membuat sesi baru.</p><div class="flex items-center gap-3"><button id="reset-filter-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-on-primary text-label-md font-label-md shadow-xs hover:bg-primary-container transition-all active:scale-95"><span class="material-symbols-outlined text-[18px]" data-icon="restart_alt">restart_alt</span><span class="">Reset Semua Filter</span></button><button class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/50 text-primary text-label-md font-label-md hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[18px]" data-icon="local_library">local_library</span><span class="">Jelajahi Library</span></button></div></section>
+<!-- ================= INTEGRITY NOTE BANNER ================= -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-low border border-outline-variant/30 mb-8 text-label-sm font-label-sm text-secondary"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary" data-icon="visibility">visibility</span><span class="">Pratinjau Status: Menampilkan 5 kartu kamar aktif.</span></div><button id="btn-toggle-empty-demo" class="px-3 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant/40 text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Uji Pratinjau Status Kosong (Empty State)</button></div><aside class="rounded-2xl bg-surface-container-high/60 border border-outline-variant/40 p-5 flex items-start gap-4">
+<div class="p-2 rounded-xl bg-primary-container text-on-primary-container flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]" data-icon="spa">spa</span>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="text-label-lg font-label-lg text-primary font-bold">Ketenangan Suaka RumaBaca</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant leading-relaxed">
+            Reading Room RumaBaca dirancang untuk kebersamaan yang tenang tanpa tekanan metrik sosial, algoritma kompetisi, atau distraksi multimedia berlebih. Nikmati lembar demi lembar bacaan Anda.
+          </p>
+</div>
+</aside>
+</main>
+</div>
+<!-- ================= MOBILE BOTTOM NAVIGATION ================= -->
+<!-- Conforms to BottomNavBar in JSON: Reading Room maps to 'Room' -->
+<nav class="fixed bottom-0 left-0 w-full z-50 md:hidden flex justify-around items-center px-4 py-2 pb-safe bg-surface/95 backdrop-blur-lg shadow-[0_-4px_20px_-2px_rgba(54,88,67,0.06)]">
+<!-- Beranda -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 py-1 hover:text-primary transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="cottage">cottage</span>
+<span class="text-label-sm font-label-sm mt-0.5">Beranda</span>
+</a>
+<!-- Library -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 py-1 hover:text-primary transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="local_library">local_library</span>
+<span class="text-label-sm font-label-sm mt-0.5">Library</span>
+</a>
+<!-- Room (ACTIVE) -->
+<a class="flex flex-col items-center justify-center text-primary font-semibold py-1 active:scale-90" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="menu_book" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="text-label-sm font-label-sm mt-0.5 font-bold">Room</span>
+</a>
+<!-- Tracker -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 py-1 hover:text-primary transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="auto_graph">auto_graph</span>
+<span class="text-label-sm font-label-sm mt-0.5">Tracker</span>
+</a>
+</nav>
+<!-- Interactive script for filter tab toggle micro-interactions -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Gentle filter pills toggle effect
+      const filterButtons = document.querySelectorAll('section button.rounded-full');
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach(b => {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant/30');
+          });
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant/30');
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

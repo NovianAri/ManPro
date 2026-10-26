@@ -1,0 +1,137 @@
+
+import { useState } from 'react';
+import { supabase } from '../../lib/supabase';
+
+type AuthMode = 'login' | 'signup';
+
+interface AuthFormProps {
+  initialMode?: AuthMode;
+  onSuccess?: () => void;
+}
+
+export default function AuthForm({
+  initialMode = 'login',
+  onSuccess,
+}: AuthFormProps) {
+  const [mode, setMode] = useState<AuthMode>(initialMode);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [message, setMessage] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setMessage('');
+    setLoading(true);
+
+    try {
+      if (mode === 'signup') {
+        const { data, error } = await supabase.auth.signUp({
+          email: email.trim(),
+          password,
+        });
+
+        if (error) throw error;
+
+        if (data.session) {
+          setMessage('Pendaftaran berhasil. Mengarahkan ke RumaBaca...');
+          onSuccess?.();
+        } else {
+          setMessage(
+            'Pendaftaran berhasil. Silakan periksa email untuk konfirmasi, lalu masuk.'
+          );
+        }
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password,
+        });
+
+        if (error) throw error;
+
+        setMessage('Login berhasil. Mengarahkan ke RumaBaca...');
+        onSuccess?.();
+      }
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : 'Terjadi kesalahan. Silakan coba lagi.'
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <section className="w-full">
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label htmlFor="auth-email" className="mb-2 block text-sm font-medium">
+            Email
+          </label>
+          <input
+            id="auth-email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full rounded-xl border border-[#d5e0d2] bg-white px-4 py-3 outline-none transition focus:border-[#52765b] focus:ring-2 focus:ring-[#52765b]/15"
+            placeholder="nama@email.com"
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="auth-password"
+            className="mb-2 block text-sm font-medium"
+          >
+            Kata sandi
+          </label>
+          <input
+            id="auth-password"
+            type="password"
+            autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+            minLength={6}
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full rounded-xl border border-[#d5e0d2] bg-white px-4 py-3 outline-none transition focus:border-[#52765b] focus:ring-2 focus:ring-[#52765b]/15"
+            placeholder="Minimal 6 karakter"
+          />
+        </div>
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full rounded-xl bg-[#294b38] px-4 py-3 font-semibold text-white transition hover:bg-[#1e392a] disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {loading
+            ? 'Memproses...'
+            : mode === 'login'
+              ? 'Masuk'
+              : 'Buat akun'}
+        </button>
+      </form>
+
+      <p aria-live="polite" role="status" className="mt-4 text-sm text-[#536b5b]">
+        {message}
+      </p>
+
+      <button
+        type="button"
+        disabled={loading}
+        onClick={() => {
+          setMode(mode === 'login' ? 'signup' : 'login');
+          setMessage('');
+        }}
+        className="mt-3 text-sm font-semibold text-[#294b38] underline underline-offset-4 disabled:opacity-60"
+      >
+        {mode === 'login'
+          ? 'Belum punya akun? Daftar'
+          : 'Sudah punya akun? Masuk'}
+      </button>
+    </section>
+  );
+}

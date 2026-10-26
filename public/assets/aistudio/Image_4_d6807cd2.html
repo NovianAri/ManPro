@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RumaBaca — Filosofi Teras (Pratinjau Resmi)</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&amp;family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "primary": "#1f412d",
+          "secondary": "#4e6450",
+          "on-error": "#ffffff",
+          "tertiary-fixed-dim": "#ffb77a",
+          "inverse-primary": "#aacfb5",
+          "surface-container-lowest": "#ffffff",
+          "background": "#effdf1",
+          "outline-variant": "#c1c8c1",
+          "on-primary-fixed-variant": "#2c4e39",
+          "on-surface": "#121e17",
+          "on-secondary": "#ffffff",
+          "on-secondary-fixed-variant": "#364c3a",
+          "secondary-fixed-dim": "#b4cdb5",
+          "surface-container": "#e4f1e5",
+          "on-primary": "#ffffff",
+          "tertiary": "#5a2f00",
+          "primary-fixed-dim": "#aacfb5",
+          "inverse-surface": "#27332b",
+          "on-tertiary-fixed-variant": "#6d3a00",
+          "primary-container": "#365843",
+          "on-surface-variant": "#424843",
+          "on-background": "#121e17",
+          "on-error-container": "#93000a",
+          "on-tertiary-container": "#ffb371",
+          "surface-bright": "#effdf1",
+          "surface-container-highest": "#d8e6da",
+          "secondary-fixed": "#d0e9d0",
+          "on-tertiary": "#ffffff",
+          "outline": "#727972",
+          "surface": "#effdf1",
+          "secondary-container": "#d0e9d0",
+          "tertiary-container": "#7b4200",
+          "surface-variant": "#d8e6da",
+          "primary-fixed": "#c5ecd0",
+          "on-primary-container": "#a7cdb2",
+          "surface-container-low": "#e9f7eb",
+          "tertiary-fixed": "#ffdcc2",
+          "on-secondary-fixed": "#0b2011",
+          "error-container": "#ffdad6",
+          "surface-container-high": "#deece0",
+          "on-primary-fixed": "#002111",
+          "surface-tint": "#436650",
+          "surface-dim": "#d0ded2",
+          "on-tertiary-fixed": "#2e1500",
+          "on-secondary-container": "#546a56",
+          "inverse-on-surface": "#e6f4e8",
+          "error": "#ba1a1a"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-md": "1rem",
+          "margin-mobile": "1.25rem",
+          "space-xl": "2.5rem",
+          "space-xs": "0.25rem",
+          "gutter-mobile": "1rem",
+          "margin-tablet": "2rem",
+          "space-lg": "1.5rem",
+          "margin": "3rem",
+          "space-sm": "0.5rem",
+          "gutter": "1.5rem"
+        },
+        "fontFamily": {
+          "label-md": ["Plus Jakarta Sans"],
+          "label-sm": ["Plus Jakarta Sans"],
+          "display-mobile": ["Newsreader"],
+          "headline-md": ["Newsreader"],
+          "headline-lg-mobile": ["Newsreader"],
+          "headline-sm": ["Newsreader"],
+          "body-sm": ["Plus Jakarta Sans"],
+          "display": ["Newsreader"],
+          "reading-body-lg": ["Newsreader"],
+          "body-md": ["Plus Jakarta Sans"],
+          "body-lg": ["Plus Jakarta Sans"],
+          "label-lg": ["Plus Jakarta Sans"],
+          "headline-lg": ["Newsreader"]
+        },
+        "fontSize": {
+          "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+          "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+          "display-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+          "headline-md": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+          "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+          "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "500" }],
+          "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0.005em", "fontWeight": "400" }],
+          "display": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+          "reading-body-lg": ["20px", { "lineHeight": "34px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+          "body-md": ["15px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+          "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400" }],
+          "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+          "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "400" }]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    line-height: 1;
+    display: inline-block;
+    vertical-align: middle;
+  }
+  .material-symbols-fill {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  /* Paper reading texture and drop cap */
+  .prose-reading::first-letter {
+    float: left;
+    font-family: 'Newsreader', serif;
+    font-size: 4.25rem;
+    line-height: 0.82;
+    padding-top: 4px;
+    padding-right: 12px;
+    padding-bottom: 2px;
+    color: #1f412d;
+    font-weight: 600;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .modal-backdrop {
+    background-color: rgba(18, 30, 23, 0.45);
+    backdrop-filter: blur(6px);
+  }
+</style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md antialiased selection:bg-secondary-container selection:text-primary">
+<!-- ================= TOP TOOLBAR ================= -->
+<header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-outline-variant/30 transition-all duration-200">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+<!-- Left: Back Action -->
+<div class="flex items-center gap-2">
+<a class="group flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-150 active:scale-95" href="#detail-buku">
+<span class="material-symbols-outlined text-[20px] group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+<span class="font-label-md text-label-md hidden sm:inline">Kembali ke Detail Buku</span>
+<span class="font-label-md text-label-md sm:hidden">Detail</span>
+</a>
+</div>
+<!-- Center: Book & Chapter Metadata -->
+<div class="flex flex-col items-center text-center max-w-md truncate px-2">
+<div class="flex items-center gap-2">
+<h1 class="font-headline-sm text-headline-sm text-primary font-medium tracking-tight truncate">Filosofi Teras</h1>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-label-sm font-semibold bg-tertiary-fixed text-on-tertiary-fixed border border-tertiary/10">
+          Pratinjau Resmi (Bab 1–3)
+        </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+        Henry Manampiring • <span class="text-primary font-medium">Bab 1: Suatu Hari di Jakarta</span>
+</p>
+</div>
+<!-- Right: Reader Controls & Session Indicator -->
+<div class="flex items-center gap-2 sm:gap-2.5">
+<!-- Session Indicator Pill (Active / Paused) -->
+<div class="flex items-center gap-2 bg-surface-container px-3 py-1.5 rounded-full text-on-surface border border-outline-variant/30 transition-colors" id="sessionIndicatorPill">
+<span class="relative flex h-2 w-2" id="sessionDotContainer">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" id="sessionPingDot"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary" id="sessionStaticDot"></span>
+</span>
+<span class="font-label-sm text-label-sm font-semibold text-primary" id="sessionTimerText">Sesi Aktif: 14 mnt</span>
+<button aria-label="Jeda atau Lanjutkan Sesi" class="text-on-surface-variant hover:text-primary p-0.5 rounded transition-colors flex items-center justify-center" id="togglePauseBtn" title="Jeda atau Lanjutkan Sesi">
+<span class="material-symbols-outlined text-[17px]" id="pauseIcon">pause</span>
+</button>
+</div>
+<!-- Dedicated Font Size Controls with Visual Level Indicator -->
+<div aria-label="Pengaturan Ukuran Huruf" class="hidden md:flex items-center bg-surface-container rounded-xl p-1 gap-1 border border-outline-variant/30" role="group">
+<button class="w-7 h-7 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface transition-colors text-xs font-semibold" id="fontDecBtn" title="Kecilkan Teks (A-)">A-</button>
+<button class="w-7 h-7 flex items-center justify-center rounded-lg bg-surface text-primary shadow-xs font-bold text-xs" id="fontStdBtn" title="Ukuran Standar (A)">A</button>
+<button class="w-7 h-7 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface transition-colors text-xs font-bold" id="fontIncBtn" title="Besarkan Teks (A+)">A+</button>
+</div>
+<!-- Bookmark Toggle Button with Feedback -->
+<button class="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-outline-variant/40 hover:border-secondary/40 bg-surface-container-low hover:bg-surface-container transition-all active:scale-95 text-on-surface-variant" id="bookmarkBtn" title="Tandai Halaman Ini">
+<span class="material-symbols-outlined text-[19px] text-tertiary material-symbols-fill" id="bookmarkIcon">bookmark</span>
+<span class="font-label-sm text-label-sm hidden xl:inline font-medium" id="bookmarkLabel">Tersimpan di Halaman Ini</span>
+</button>
+<!-- Reading Room Quick Portal Button -->
+<a class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-secondary/25 hover:border-secondary/50 bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md transition-all active:scale-95" href="#reading-room" title="Buka Reading Room Terkait">
+<span class="material-symbols-outlined text-[18px]">forum</span>
+<span>Reading Room Terkait</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</a>
+</div>
+</div>
+<!-- Sub-header Status Notice Banner (Informative & Reassuring) -->
+<div class="bg-surface-container-low/70 border-t border-outline-variant/20 px-4 py-1.5">
+<div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between text-label-sm text-on-surface-variant gap-2 px-2">
+<!-- Auto-save Pill Indicator -->
+<div class="flex items-center gap-1.5 text-primary font-medium">
+<span class="material-symbols-outlined text-[15px] text-secondary">cloud_done</span>
+<span>Tersimpan otomatis di Bab 1, Hal. 18</span>
+</div>
+<!-- Reassurance Note & Pause Warning -->
+<div class="flex items-center gap-3">
+<span class="hidden sm:inline text-on-surface-variant">Posisi halaman tercatat otomatis tanpa harus menyelesaikan sesi secara manual.</span>
+<span class="hidden text-tertiary font-medium items-center gap-1" id="pausedNotice">
+<span class="material-symbols-outlined text-[14px]">info</span>
+          Waktu aktif tidak bertambah saat jeda
+        </span>
+</div>
+</div>
+</div>
+</header>
+<!-- ================= CENTRAL READING SANCTUARY AREA ================= -->
+<!-- CRITICAL: Generous bottom padding (pb-44) ensures the fixed bottom reading bar NEVER covers text, quotes, or buttons -->
+<main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-12 pb-44">
+<!-- Paper Sheet Container -->
+<article class="bg-surface-container-lowest rounded-2xl p-6 sm:p-12 md:p-16 shadow-[0_4px_24px_-2px_rgba(31,65,45,0.06)] border border-outline-variant/30 transition-all duration-300" id="readingCanvas">
+<!-- Top Chapter Editorial Header -->
+<header class="mb-10 text-center border-b border-outline-variant/20 pb-8">
+<div class="inline-flex items-center gap-2 mb-3">
+<span class="h-px w-8 bg-outline-variant/50"></span>
+<span class="font-label-md text-label-md text-secondary tracking-widest uppercase">Bagian I • Dasar Stoisisme</span>
+<span class="h-px w-8 bg-outline-variant/50"></span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight font-normal max-w-2xl mx-auto leading-tight">
+        Bab 1: Suatu Hari di Jakarta
+      </h2>
+<p class="font-headline-sm text-headline-sm text-on-surface-variant mt-2 italic font-light">
+        (Kekhawatiran &amp; Hal yang Tak Terkendali)
+      </p>
+<div class="mt-4 flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-on-surface-variant text-label-sm font-label-sm">
+<span class="flex items-center gap-1 text-primary font-medium">
+<span class="material-symbols-outlined text-[16px]">hourglass_top</span>
+          Estimasi Waktu Baca Bab: ~7 mnt
+        </span>
+<span class="text-outline-variant">•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+          Mode Tenang RumaBaca
+        </span>
+<span class="text-outline-variant">•</span>
+<span class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[16px]">bookmark</span>
+          Halaman 18 dari 42
+        </span>
+</div>
+</header>
+<!-- Editorial Body Prose -->
+<div class="space-y-6 text-on-surface font-reading-body-lg text-reading-body-lg text-justify md:text-left selection:bg-secondary-container" id="proseContainer">
+<!-- Opening Paragraph with Drop Cap -->
+<p class="prose-reading">
+        Setiap pagi di Jakarta, jutaan orang bangun dengan satu beban yang sama: ketidakpastian. Apakah jalanan akan macet total di persimpangan Kuningan? Apakah kereta rel listrik (KRL) akan tertahan sinyal di Stasiun Manggarai selama setengah jam? Atau apakah atasan di kantor akan tiba-tiba meluapkan kekesalan yang tak ada hubungannya dengan pekerjaan kita? Kita hidup dalam pusaran kecemasan yang terus-menerus berulang, menguras energi batin bahkan sebelum hari benar-benar dimulai.
+      </p>
+<p>
+        Banyak di antara kita menganggap bahwa menjadi stres, panik, dan mengeluhkan hal-hal tersebut adalah reaksi yang wajar. Kita percaya bahwa kekesalan kita adalah konsekuensi logis dari keadaan eksternal yang tidak ideal. Padahal, lebih dari dua ribu tahun yang lalu di tepian Laut Mediterania, sekelompok filsuf Yunani dan Romawi kuno—yang kita kenal sebagai kaum Stoa atau Stoisis—sudah menyadari sebuah rahasia sederhana namun membebaskan mengenai ketenangan batin manusia.
+      </p>
+<!-- Pull Quote Accent Ribbon Card -->
+<aside class="my-8 pl-6 py-4 pr-6 bg-surface-container-low rounded-xl border-l-4 border-tertiary shadow-sm">
+<p class="font-headline-sm text-headline-sm text-primary italic leading-relaxed">
+          "Bukan hal-hal di luar diri kita yang membuat kita resah, melainkan pertimbangan dan penilaian keliru yang kita buat sendiri atas hal-hal tersebut."
+        </p>
+<p class="mt-2 text-label-md font-label-md text-on-surface-variant font-semibold">
+          — Epiktetos, <span class="font-normal italic">Enchiridion</span>
+</p>
+</aside>
+<p>
+        Inti dari ajaran Stoisisme bermuara pada satu prinsip elegan yang disebut dengan <em>Dikotomi Kendali</em> (The Dichotomy of Control). Epiktetos membagi segala hal di alam semesta ini menjadi dua kategori tegas: hal-hal yang berada di bawah kendali penuh kita, dan hal-hal yang sama sekali berada di luar kendali kita.
+      </p>
+<p>
+        Hal yang berada di bawah kendali kita sangatlah terbatas, yakni pikiran kita, pertimbangan kita, keinginan kita, dan tindakan kita sendiri. Sebaliknya, hal yang berada di luar kendali kita mencakup hampir segalanya: tindakan orang lain, opini publik, kondisi cuaca, bencana alam, kemacetan lalu lintas, hingga kesehatan tubuh kita di masa depan. Tragedi penderitaan modern terjadi ketika kita menghabiskan 90% waktu dan emosi untuk mencemaskan serta memaksakan hal-hal yang faktanya tidak bisa kita atur.
+      </p>
+<!-- Callout Box -->
+<div class="my-6 p-5 rounded-xl bg-surface-container border border-outline-variant/30 flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-[24px] mt-0.5 flex-shrink-0">spa</span>
+<div>
+<h4 class="font-label-lg text-label-lg text-primary font-semibold">Renungan Pribadi Sejenak</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 leading-relaxed">
+            Kapan terakhir kali Anda merasa sangat marah karena macet atau cuaca buruk? Apakah amarah tersebut berhasil melancarkan jalanan, atau justru merampas damai hati Anda sendiri sepanjang hari?
+          </p>
+</div>
+</div>
+<p>
+        Ketika Anda terjebak macet total di Jalan Gatot Subroto, macet itu adalah kenyataan objektif netral. Fakta jalanan padat tidak memiliki niat jahat untuk membuat Anda menderita. Yang membuat Anda tersiksa adalah interpretasi dalam kepala: <em>"Kenapa nasibku selalu sial? Kenapa orang-orang tidak becus menyetir?"</em> Ketika Anda menyadari bahwa kemacetan berada di luar kendali, Anda dapat mengalihkan energi pada hal yang bisa dikendalikan: mendengarkan siniar yang mendidik, mengatur napas secara teratur, atau merencanakan pekerjaan dengan tenang.
+      </p>
+<!-- Preview Limit Reached Callout Card -->
+<div class="mt-12 pt-8 border-t border-outline-variant/30 text-center space-y-4 bg-surface-container-low/50 rounded-2xl p-6 sm:p-8 border">
+<div class="inline-flex p-3 rounded-full bg-secondary-container text-primary">
+<span class="material-symbols-outlined text-[28px]">bookmark_added</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary font-medium">
+          Batas Akhir Pratinjau Bab 1
+        </h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto leading-relaxed">
+          Anda telah menyelesaikan pratinjau Bab 1 (Hal. 1–18). Anda dapat melanjutkan membaca ke Bab 2 pratinjau, atau memperbarui catatan posisi membaca pada buku fisik Anda di perpustakaan pribadi RumaBaca tanpa terputus.
+        </p>
+<div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+<button class="px-5 py-2.5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-all active:scale-95 shadow-sm inline-flex items-center gap-2" id="triggerCompleteFromProse">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Selesaikan Sesi Membaca</span>
+</button>
+<button class="px-5 py-2.5 rounded-xl border border-secondary/40 text-primary font-label-lg text-label-lg hover:bg-surface-container transition-all active:scale-95 inline-flex items-center gap-2">
+<span>Lanjut ke Bab 2 (Pratinjau)</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+</main>
+<!-- ================= BOTTOM NAVIGATION & PROGRESS DOCK ================= -->
+<aside class="fixed bottom-0 left-0 right-0 z-30 bg-surface/95 backdrop-blur-lg border-t border-outline-variant/30 shadow-[0_-4px_24px_-2px_rgba(31,65,45,0.08)] py-3 px-4 sm:px-8">
+<div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+<!-- Progress Info & Refined Thin Bar -->
+<div class="w-full md:w-1/2 flex flex-col gap-1.5">
+<div class="flex justify-between items-center text-label-sm font-label-sm">
+<span class="font-semibold text-primary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+          Hal. 18 dari 42 (Format Pratinjau)
+        </span>
+<span class="text-secondary font-medium">42% selesai</span>
+</div>
+<!-- Refined Thin Progress Bar (42%) -->
+<div class="relative w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-300" style="width: 42%;"></div>
+</div>
+<!-- Clarifying Tooltip / Subtext -->
+<p class="text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-outline">verified</span>
+        Posisi baca terakhir disimpan. Bukan verifikasi pembacaan kata demi kata.
+      </p>
+</div>
+<!-- Navigation Buttons & Primary Selesaikan Sesi Trigger -->
+<div class="w-full md:w-auto flex items-center justify-between md:justify-end gap-2.5">
+<!-- Previous Page Button -->
+<button class="flex items-center gap-1 px-3 py-2 rounded-xl text-primary border border-secondary/30 hover:bg-surface-container font-label-md text-label-md transition-all active:scale-95" title="Ke halaman sebelumnya">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span class="hidden sm:inline">Sebelumnya</span>
+</button>
+<!-- Next Page Button -->
+<button class="flex items-center gap-1 px-3 py-2 rounded-xl text-primary border border-secondary/30 hover:bg-surface-container font-label-md text-label-md transition-all active:scale-95" title="Ke halaman selanjutnya">
+<span class="hidden sm:inline">Berikutnya</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<!-- Primary Action: Selesaikan Sesi Membaca -->
+<button class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-all active:scale-95 shadow-sm" id="openSummaryBtn">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Selesaikan Sesi</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- ================= END-OF-SESSION COMPLETION MODAL / SUMMARY ================= -->
+<div aria-labelledby="modalTitle" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop opacity-0 pointer-events-none transition-opacity duration-300" id="sessionModal" role="dialog">
+<div class="bg-surface-container-lowest w-full max-w-lg rounded-2xl p-6 sm:p-8 shadow-2xl border border-outline-variant/30 transform scale-95 transition-transform duration-300 max-h-[92vh] overflow-y-auto" id="modalCard">
+<!-- Modal Header -->
+<div class="flex items-start justify-between pb-3 border-b border-outline-variant/20">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-2xl bg-surface-container-low flex items-center justify-center text-primary border border-secondary/20">
+<span class="material-symbols-outlined text-[26px] material-symbols-fill">spa</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary font-semibold" id="modalTitle">Ringkasan Sesi Membaca 🌿</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Sesi reflektif tersimpan ke suaka bacaan pribadi Anda.</p>
+</div>
+</div>
+<button aria-label="Tutup ringkasan" class="text-on-surface-variant hover:text-on-surface p-1.5 rounded-lg hover:bg-surface-container transition-colors" id="closeModalCross">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Book Pill -->
+<div class="mt-4 p-3 rounded-xl bg-surface-container flex items-center gap-3">
+<div class="w-9 h-12 bg-primary-container rounded flex-shrink-0 flex items-center justify-center text-on-primary shadow-xs">
+<span class="material-symbols-outlined text-[18px]">auto_stories</span>
+</div>
+<div class="truncate">
+<p class="font-label-lg text-label-lg text-primary truncate font-semibold">Filosofi Teras</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Henry Manampiring • Bab 1: Suatu Hari di Jakarta</p>
+</div>
+</div>
+<!-- Stats Grid: Recorded Duration vs Position Delta -->
+<div class="grid grid-cols-2 gap-3 mt-4">
+<div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/20">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Durasi Sesi Aktif</span>
+<p class="font-headline-sm text-headline-sm text-primary font-bold mt-1">14 Menit</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-tertiary">bolt</span> Sesi fokus tercatat
+        </span>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/20">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Perubahan Halaman</span>
+<p class="font-headline-sm text-headline-sm text-primary font-bold mt-1">Hal. 12 → 18</p>
+<span class="font-body-sm text-body-sm text-primary flex items-center gap-1 mt-0.5 font-medium">
+<span class="material-symbols-outlined text-[14px] text-secondary">trending_up</span> +6 halaman dibuka
+        </span>
+</div>
+</div>
+<!-- Reassurance Banner -->
+<div class="mt-3.5 p-3 rounded-xl bg-surface-bright border border-secondary/30 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[18px] mt-0.5 flex-shrink-0">cloud_done</span>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+<strong>Progres telah tersimpan otomatis ke akun Anda.</strong> Catatan posisi baca dihitung dari halaman terakhir yang dibuka.
+      </p>
+</div>
+<!-- Quick Reflection Note -->
+<div class="mt-4">
+<label class="block font-label-md text-label-md text-on-surface font-semibold mb-1" for="reflectionInput">
+        Refleksi Singkat dari Bab 1
+      </label>
+<textarea class="w-full rounded-xl border border-outline-variant/40 bg-surface-container-lowest p-3 font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all resize-none" id="reflectionInput" placeholder="Tuliskan renungan atau intisari yang didapat hari ini (opsional)..." rows="2"></textarea>
+</div>
+<!-- Dual Actions -->
+<div class="mt-5 flex flex-col sm:flex-row items-center gap-2.5">
+<button class="w-full sm:w-1/2 py-2.5 px-4 rounded-xl border border-secondary/30 text-primary font-label-lg text-label-lg hover:bg-surface-container transition-all active:scale-95 text-center flex items-center justify-center gap-1.5" id="resumeReadingBtn">
+<span class="material-symbols-outlined text-[18px]">auto_stories</span>
+<span>Lanjut ke Bab 2 (Pratinjau)</span>
+</button>
+<a class="w-full sm:w-1/2 py-2.5 px-4 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg transition-all active:scale-95 text-center shadow-sm flex items-center justify-center gap-1.5" href="#reading-room">
+<span>Buka Reading Room</span>
+<span class="material-symbols-outlined text-[18px]">forum</span>
+</a>
+</div>
+<div class="mt-3 text-center">
+<button class="text-on-surface-variant hover:text-primary font-label-sm text-label-sm transition-colors" id="dismissModalBtn">
+        Kembali Membaca Halaman Ini
+      </button>
+</div>
+</div>
+</div>
+<!-- ================= INLINE INTERACTION SCRIPT ================= -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. Font Size Controls
+    const proseContainer = document.getElementById('proseContainer');
+    const fontIncBtn = document.getElementById('fontIncBtn');
+    const fontDecBtn = document.getElementById('fontDecBtn');
+    const fontStdBtn = document.getElementById('fontStdBtn');
+    let currentSizeLevel = 0; // -1: small, 0: standard, 1: large
+
+    function updateFontClasses() {
+      proseContainer.classList.remove('text-[18px]', 'text-[20px]', 'text-[23px]', 'leading-[30px]', 'leading-[34px]', 'leading-[38px]');
+      
+      // Update button highlights
+      [fontDecBtn, fontStdBtn, fontIncBtn].forEach(btn => {
+        btn.classList.remove('bg-surface', 'text-primary', 'shadow-xs', 'font-bold');
+        btn.classList.add('text-on-surface-variant');
+      });
+
+      if (currentSizeLevel === -1) {
+        proseContainer.classList.add('text-[18px]', 'leading-[30px]');
+        fontDecBtn.classList.add('bg-surface', 'text-primary', 'shadow-xs', 'font-bold');
+      } else if (currentSizeLevel === 0) {
+        proseContainer.classList.add('text-[20px]', 'leading-[34px]');
+        fontStdBtn.classList.add('bg-surface', 'text-primary', 'shadow-xs', 'font-bold');
+      } else if (currentSizeLevel === 1) {
+        proseContainer.classList.add('text-[23px]', 'leading-[38px]');
+        fontIncBtn.classList.add('bg-surface', 'text-primary', 'shadow-xs', 'font-bold');
+      }
+    }
+
+    if (fontIncBtn && fontDecBtn && fontStdBtn && proseContainer) {
+      fontIncBtn.addEventListener('click', () => {
+        if (currentSizeLevel < 1) {
+          currentSizeLevel++;
+          updateFontClasses();
+        }
+      });
+
+      fontDecBtn.addEventListener('click', () => {
+        if (currentSizeLevel > -1) {
+          currentSizeLevel--;
+          updateFontClasses();
+        }
+      });
+
+      fontStdBtn.addEventListener('click', () => {
+        currentSizeLevel = 0;
+        updateFontClasses();
+      });
+    }
+
+    // 2. Bookmark Toggle with Explicit Feedback
+    const bookmarkBtn = document.getElementById('bookmarkBtn');
+    const bookmarkIcon = document.getElementById('bookmarkIcon');
+    const bookmarkLabel = document.getElementById('bookmarkLabel');
+    let isBookmarked = true;
+
+    if (bookmarkBtn && bookmarkIcon && bookmarkLabel) {
+      bookmarkBtn.addEventListener('click', () => {
+        isBookmarked = !isBookmarked;
+        if (isBookmarked) {
+          bookmarkIcon.classList.add('material-symbols-fill', 'text-tertiary');
+          bookmarkIcon.classList.remove('text-on-surface-variant');
+          bookmarkLabel.textContent = 'Tersimpan di Halaman Ini';
+          bookmarkBtn.classList.add('border-tertiary/30');
+        } else {
+          bookmarkIcon.classList.remove('material-symbols-fill', 'text-tertiary');
+          bookmarkIcon.classList.add('text-on-surface-variant');
+          bookmarkLabel.textContent = 'Belum Tersimpan';
+          bookmarkBtn.classList.remove('border-tertiary/30');
+        }
+      });
+    }
+
+    // 3. Live Session Tracking: Active vs Paused States
+    const togglePauseBtn = document.getElementById('togglePauseBtn');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const sessionTimerText = document.getElementById('sessionTimerText');
+    const sessionDotContainer = document.getElementById('sessionDotContainer');
+    const sessionPingDot = document.getElementById('sessionPingDot');
+    const sessionStaticDot = document.getElementById('sessionStaticDot');
+    const pausedNotice = document.getElementById('pausedNotice');
+    let isPaused = false;
+    let minutes = 14;
+
+    if (togglePauseBtn && pauseIcon && sessionTimerText) {
+      togglePauseBtn.addEventListener('click', () => {
+        isPaused = !isPaused;
+        if (isPaused) {
+          pauseIcon.textContent = 'play_arrow';
+          sessionTimerText.textContent = `Sesi Dijeda: ${minutes} mnt`;
+          sessionTimerText.classList.add('text-tertiary');
+          sessionTimerText.classList.remove('text-primary');
+          
+          // Amber/paused styling for indicator
+          sessionPingDot.classList.add('hidden');
+          sessionStaticDot.classList.remove('bg-primary');
+          sessionStaticDot.classList.add('bg-tertiary');
+          
+          // Show notice
+          if (pausedNotice) pausedNotice.classList.remove('hidden');
+          if (pausedNotice) pausedNotice.classList.add('inline-flex');
+        } else {
+          pauseIcon.textContent = 'pause';
+          sessionTimerText.textContent = `Sesi Aktif: ${minutes} mnt`;
+          sessionTimerText.classList.remove('text-tertiary');
+          sessionTimerText.classList.add('text-primary');
+
+          // Green/active pulsing styling
+          sessionPingDot.classList.remove('hidden');
+          sessionStaticDot.classList.add('bg-primary');
+          sessionStaticDot.classList.remove('bg-tertiary');
+
+          // Hide notice
+          if (pausedNotice) pausedNotice.classList.add('hidden');
+          if (pausedNotice) pausedNotice.classList.remove('inline-flex');
+        }
+      });
+    }
+
+    // 4. Modal Interactions (Session Completion Summary)
+    const sessionModal = document.getElementById('sessionModal');
+    const modalCard = document.getElementById('modalCard');
+    const openSummaryBtn = document.getElementById('openSummaryBtn');
+    const triggerCompleteFromProse = document.getElementById('triggerCompleteFromProse');
+    const closeModalCross = document.getElementById('closeModalCross');
+    const resumeReadingBtn = document.getElementById('resumeReadingBtn');
+    const dismissModalBtn = document.getElementById('dismissModalBtn');
+
+    function openModal() {
+      if (!sessionModal || !modalCard) return;
+      sessionModal.classList.remove('opacity-0', 'pointer-events-none');
+      sessionModal.classList.add('opacity-100', 'pointer-events-auto');
+      modalCard.classList.remove('scale-95');
+      modalCard.classList.add('scale-100');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      if (!sessionModal || !modalCard) return;
+      sessionModal.classList.add('opacity-0', 'pointer-events-none');
+      sessionModal.classList.remove('opacity-100', 'pointer-events-auto');
+      modalCard.classList.add('scale-95');
+      modalCard.classList.remove('scale-100');
+      document.body.style.overflow = '';
+    }
+
+    if (openSummaryBtn) openSummaryBtn.addEventListener('click', openModal);
+    if (triggerCompleteFromProse) triggerCompleteFromProse.addEventListener('click', openModal);
+    if (closeModalCross) closeModalCross.addEventListener('click', closeModal);
+    if (resumeReadingBtn) resumeReadingBtn.addEventListener('click', closeModal);
+    if (dismissModalBtn) dismissModalBtn.addEventListener('click', closeModal);
+
+    sessionModal.addEventListener('click', (e) => {
+      if (e.target === sessionModal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !sessionModal.classList.contains('opacity-0')) {
+        closeModal();
+      }
+    });
+  });
+</script>
+</body></html>
