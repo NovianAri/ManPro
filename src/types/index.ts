@@ -52,6 +52,11 @@ export interface Book {
   };
 }
 
+export interface UserWork extends Book {
+  ownerId: string;
+  status: 'draft' | 'published';
+}
+
 export interface UserBookProgress {
   userId: string;
   bookId: string;

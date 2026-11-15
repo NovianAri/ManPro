@@ -7,6 +7,7 @@ import {
   RoomMemberActivity,
   Reflection,
   WeeklyStats,
+  UserWork,
 } from '../types';
 
 const STORAGE_KEYS = {
@@ -17,6 +18,7 @@ const STORAGE_KEYS = {
   ROOMS: 'rumabaca_rooms_v1',
   ROOM_ACTIVITIES: 'rumabaca_room_activities_v1',
   REFLECTIONS: 'rumabaca_reflections_v1',
+  USER_WORKS: 'rumabaca_user_works_v1',
   USER_PREFERENCES: 'rumabaca_user_prefs_v1',
 };
 
@@ -895,11 +897,13 @@ function loadFromStorage<T>(key: string, fallback: T): T {
   return fallback;
 }
 
-function saveToStorage<T>(key: string, value: T): void {
+function saveToStorage<T>(key: string, value: T): boolean {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch (e) {
     console.warn(`Could not write ${key} to storage:`, e);
+    return false;
   }
 }
 
@@ -907,7 +911,10 @@ function saveToStorage<T>(key: string, value: T): void {
 export const dataService = {
   // Books
   getBooks(): Book[] {
-    return loadFromStorage(STORAGE_KEYS.BOOKS, INITIAL_BOOKS);
+    const books = loadFromStorage<Book[]>(STORAGE_KEYS.BOOKS, INITIAL_BOOKS);
+    const publishedWorks = loadFromStorage<UserWork[]>(STORAGE_KEYS.USER_WORKS, [])
+      .filter((work) => work.status === 'published');
+    return [...books, ...publishedWorks];
   },
 
   getBookById(id: string): Book | undefined {
@@ -915,8 +922,47 @@ export const dataService = {
     return books.find((b) => b.id === id);
   },
 
+  getUserWorks(ownerId: string): UserWork[] {
+    return loadFromStorage<UserWork[]>(STORAGE_KEYS.USER_WORKS, [])
+      .filter((work) => work.ownerId === ownerId);
+  },
+
+  saveUserWork(work: UserWork): boolean {
+    const works = loadFromStorage<UserWork[]>(STORAGE_KEYS.USER_WORKS, []);
+    const existingWork = works.find((existing) => existing.id === work.id);
+    if (existingWork && existingWork.ownerId !== work.ownerId) return false;
+
+    return saveToStorage(
+      STORAGE_KEYS.USER_WORKS,
+      [...works.filter((existingWork) => existingWork.id !== work.id), work],
+    );
+  },
+
+  deleteUserWork(ownerId: string, workId: string): boolean {
+    const works = loadFromStorage<UserWork[]>(STORAGE_KEYS.USER_WORKS, []);
+    if (!works.some((work) => work.id === workId && work.ownerId === ownerId)) return false;
+
+    return saveToStorage(
+      STORAGE_KEYS.USER_WORKS,
+      works.filter((work) => work.id !== workId || work.ownerId !== ownerId),
+    );
+  },
+
   toggleBookmark(bookId: string): boolean {
-    const books = this.getBooks();
+    const userWorks = loadFromStorage<UserWork[]>(STORAGE_KEYS.USER_WORKS, []);
+    const userWork = userWorks.find((work) => work.id === bookId);
+    if (userWork) {
+      const newState = !userWork.isBookmarked;
+      saveToStorage(
+        STORAGE_KEYS.USER_WORKS,
+        userWorks.map((work) =>
+          work.id === bookId ? { ...work, isBookmarked: newState } : work,
+        ),
+      );
+      return newState;
+    }
+
+    const books = loadFromStorage<Book[]>(STORAGE_KEYS.BOOKS, INITIAL_BOOKS);
     let newState = false;
     const updated = books.map((b) => {
       if (b.id === bookId) {
