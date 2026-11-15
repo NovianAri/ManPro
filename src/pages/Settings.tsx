@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import type { User } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
-import { CURRENT_USER, dataService } from '../services/dataService';
+import { CURRENT_USER, dataService, INDEPENDENT_WORK_TAG } from '../services/dataService';
 import type { UserPreferences } from '../services/dataService';
 import type { BookCategory, UserWork } from '../types';
 
@@ -89,7 +89,9 @@ useEffect(() => {
       title: work.title,
       description: work.description,
       category: work.category,
-      tags: work.tags.join(', '),
+      tags: work.tags
+        .filter((tag) => tag.toLowerCase() !== INDEPENDENT_WORK_TAG.toLowerCase())
+        .join(', '),
       coverImage: work.coverImage === DEFAULT_WORK_COVER ? '' : work.coverImage,
       chapters: work.chapters.length > 0
         ? work.chapters.map((chapter) => ({

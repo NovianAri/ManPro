@@ -31,11 +31,13 @@ export const RoomDetail: React.FC<RoomDetailProps> = ({
   const [isHeningModeChecked, setIsHeningModeChecked] = useState<boolean>(true);
   const [replyingToId, setReplyingToId] = useState<string | null>(null);
   const [replyText, setReplyText] = useState<string>('');
+  const [expandedReplyIds, setExpandedReplyIds] = useState<Set<string>>(() => new Set());
 
   useEffect(() => {
     const r = dataService.getRoomById(roomId) || dataService.getRooms()[0];
     setRoom(r);
     setSelectedReflectionTag('');
+    setExpandedReplyIds(new Set());
     if (r) {
       setAmbientSound(r.ambientSound || 'Hujan Rintik di Hutan');
       setMembers(dataService.getRoomActivities(r.id));
@@ -85,6 +87,18 @@ export const RoomDetail: React.FC<RoomDetailProps> = ({
     setReplyText('');
     setReplyingToId(null);
     onShowToast('Tanggapan santai berhasil dikirim.');
+  };
+
+  const handleToggleReplies = (refId: string) => {
+    setExpandedReplyIds((current) => {
+      const next = new Set(current);
+      if (next.has(refId)) {
+        next.delete(refId);
+      } else {
+        next.add(refId);
+      }
+      return next;
+    });
   };
 
   const handleQuoteInsert = () => {
@@ -596,7 +610,11 @@ export const RoomDetail: React.FC<RoomDetailProps> = ({
 
                 {/* Replies if any */}
                 {ref.replies && ref.replies.length > 0 && (
-                  <div className="mt-2.5 pt-2 border-t border-outline-variant/15 space-y-2">
+                  <div
+                    id={`replies-${ref.id}`}
+                    hidden={!expandedReplyIds.has(ref.id)}
+                    className="mt-2.5 pt-2 border-t border-outline-variant/15 space-y-2"
+                  >
                     {ref.replies.map((rep) => (
                       <div
                         key={rep.id}
@@ -639,6 +657,23 @@ export const RoomDetail: React.FC<RoomDetailProps> = ({
 
                 {/* Subtle Interactions */}
                 <div className="flex items-center gap-4 mt-3 pt-2.5 border-t border-outline-variant/20 text-xs text-secondary font-medium">
+                  {ref.replies && ref.replies.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => handleToggleReplies(ref.id)}
+                      aria-expanded={expandedReplyIds.has(ref.id)}
+                      aria-controls={`replies-${ref.id}`}
+                      className="flex items-center gap-1 hover:text-primary transition cursor-pointer"
+                    >
+                      <span className="material-symbols-outlined text-base">
+                        {expandedReplyIds.has(ref.id) ? 'expand_less' : 'expand_more'}
+                      </span>
+                      <span>
+                        {expandedReplyIds.has(ref.id) ? 'Sembunyikan diskusi' : 'Lihat diskusi'} (
+                        {ref.replies.length})
+                      </span>
+                    </button>
+                  )}
                   <button
                     onClick={() => handleToggleLike(ref.id)}
                     className="flex items-center gap-1 hover:text-primary transition group cursor-pointer"

@@ -34,6 +34,21 @@ const DEFAULT_USER_PREFERENCES: UserPreferences = {
   autoIdleTimeout: 60,
 };
 
+export const INDEPENDENT_WORK_TAG = 'Karya Independen';
+
+const applyIndependentWorkTag = (work: UserWork): UserWork => {
+  const userTags = work.tags.filter(
+    (tag) => tag.toLowerCase() !== INDEPENDENT_WORK_TAG.toLowerCase(),
+  );
+  return {
+    ...work,
+    tags:
+      work.status === 'published'
+        ? [...userTags, INDEPENDENT_WORK_TAG]
+        : userTags,
+  };
+};
+
 // Current logged in mock user: Amanda S.
 export const CURRENT_USER = {
   id: 'user_amanda_s',
@@ -913,7 +928,8 @@ export const dataService = {
   getBooks(): Book[] {
     const books = loadFromStorage<Book[]>(STORAGE_KEYS.BOOKS, INITIAL_BOOKS);
     const publishedWorks = loadFromStorage<UserWork[]>(STORAGE_KEYS.USER_WORKS, [])
-      .filter((work) => work.status === 'published');
+      .filter((work) => work.status === 'published')
+      .map(applyIndependentWorkTag);
     return [...books, ...publishedWorks];
   },
 
@@ -924,7 +940,8 @@ export const dataService = {
 
   getUserWorks(ownerId: string): UserWork[] {
     return loadFromStorage<UserWork[]>(STORAGE_KEYS.USER_WORKS, [])
-      .filter((work) => work.ownerId === ownerId);
+      .filter((work) => work.ownerId === ownerId)
+      .map(applyIndependentWorkTag);
   },
 
   saveUserWork(work: UserWork): boolean {
@@ -934,7 +951,10 @@ export const dataService = {
 
     return saveToStorage(
       STORAGE_KEYS.USER_WORKS,
-      [...works.filter((existingWork) => existingWork.id !== work.id), work],
+      [
+        ...works.filter((existingWork) => existingWork.id !== work.id),
+        applyIndependentWorkTag(work),
+      ],
     );
   },
 
