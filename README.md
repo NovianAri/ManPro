@@ -18,3 +18,14 @@ View your app in AI Studio: https://ai.studio/apps/4b71297c-e05a-43f2-bc68-1143c
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+
+## Supabase Authentication
+
+Email/password signup and login use Supabase Auth. Configure `VITE_SUPABASE_URL` and
+`VITE_SUPABASE_ANON_KEY` in your local environment using the Supabase project URL and its
+publishable (or legacy anon) key.
+
+To allow new accounts, enable email authentication and the option to allow new users to sign up in
+the Supabase project's Authentication settings. If email confirmation is enabled, configure the
+project's Site URL and allowed redirect URLs for both the local development origin and deployed
+app URL. Confirmed and existing users continue to use the same login flow.
