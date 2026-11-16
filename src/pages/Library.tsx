@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { dataService } from '../services/dataService';
+import { dataService, INDEPENDENT_WORK_TAG } from '../services/dataService';
 import { publicBooksService, type PublicBook } from '../services/publicBooksService';
 import { Book } from '../types';
 
@@ -120,6 +120,12 @@ export const Library: React.FC<LibraryProps> = ({
   });
 
   const displayedBooks = hasLoadedMore ? sortedBooks : sortedBooks.slice(0, 8);
+  const independentWorks = sortedBooks.filter((book) =>
+    book.tags.includes(INDEPENDENT_WORK_TAG),
+  );
+  const hasIndependentWorks = books.some((book) =>
+    book.tags.includes(INDEPENDENT_WORK_TAG),
+  );
 
   return (
     <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 pt-4 flex-1 pb-16">
@@ -291,6 +297,12 @@ export const Library: React.FC<LibraryProps> = ({
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-secondary-container/50 text-secondary">
                       {book.category}
                     </span>
+                    {book.tags.includes(INDEPENDENT_WORK_TAG) && (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-tertiary-fixed/60 text-tertiary-container">
+                        <span className="material-symbols-outlined text-xs">auto_stories</span>
+                        Karya Independen
+                      </span>
+                    )}
                   </div>
 
                   <h3 className="font-headline font-semibold text-on-surface line-clamp-1 group-hover:text-primary transition-colors text-base">
@@ -366,6 +378,96 @@ export const Library: React.FC<LibraryProps> = ({
           </p>
         </div>
       )}
+
+      {/* Independent Works Catalog */}
+      <section className="mt-12 mb-8">
+        <div className="mb-5 flex items-end justify-between gap-3">
+          <div>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed/60 text-tertiary-container text-[11px] font-semibold mb-2">
+              <span className="material-symbols-outlined text-sm">auto_stories</span>
+              <span>Terbitan komunitas</span>
+            </div>
+            <h2 className="text-2xl font-headline font-semibold text-primary">
+              Karya Independen
+            </h2>
+            <p className="text-sm text-secondary mt-1">
+              Temukan cerita dan gagasan dari penulis independen komunitas RumaBaca.
+            </p>
+          </div>
+          {independentWorks.length > 0 && (
+            <span className="text-xs text-secondary shrink-0">
+              {independentWorks.length} karya
+            </span>
+          )}
+        </div>
+
+        {independentWorks.length > 0 ? (
+          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+            {independentWorks.map((book) => (
+              <article
+                key={book.id}
+                onClick={() => onNavigate(`/books/${book.id}`)}
+                className="bg-[#FFFCF7] border border-tertiary-container/25 rounded-2xl p-3 sm:p-4 flex flex-col justify-between transition-all duration-200 group cursor-pointer hover:shadow-md hover:border-tertiary-container/50"
+              >
+                <div>
+                  <div className="relative w-full aspect-[2/3] rounded-xl overflow-hidden bg-surface-container-high mb-3.5 shadow-xs">
+                    {book.coverImage ? (
+                      <img
+                        src={book.coverImage}
+                        alt={`Sampul ${book.title}`}
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center p-4 text-center text-sm text-secondary">
+                        Sampul tidak tersedia
+                      </div>
+                    )}
+                    <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-full border border-tertiary-container/30 bg-[#FFFCF7]/95 px-2.5 py-1 text-[11px] font-semibold text-tertiary-container shadow-xs">
+                      <span className="material-symbols-outlined text-sm">auto_stories</span>
+                      Karya Independen
+                    </span>
+                  </div>
+                  <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-secondary-container/50 text-secondary mb-1.5">
+                    {book.category}
+                  </span>
+                  <h3 className="font-headline font-semibold text-on-surface line-clamp-2 group-hover:text-primary transition-colors text-base">
+                    {book.title}
+                  </h3>
+                  <p className="text-xs text-secondary mt-0.5">{book.author}</p>
+                  <p className="text-xs text-on-surface-variant mt-2 line-clamp-3">
+                    {book.description}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onNavigate(`/reader/${book.id}`);
+                  }}
+                  className="mt-4 w-full px-3 py-2 rounded-xl bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container transition cursor-pointer"
+                >
+                  Baca karya
+                </button>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-dashed border-outline-variant/50 bg-surface-container-low p-8 text-center">
+            <p className="text-sm font-semibold text-primary">
+              {hasIndependentWorks
+                ? 'Tidak ada karya independen yang sesuai dengan filter saat ini.'
+                : 'Belum ada karya independen yang diterbitkan.'}
+            </p>
+            {!hasIndependentWorks && (
+              <p className="text-xs text-secondary mt-1">
+                Karya komunitas yang telah diterbitkan akan tampil di sini.
+              </p>
+            )}
+          </div>
+        )}
+      </section>
+
       {/* Katalog Buku Publik */}
       <section className="mt-12 mb-8">
         <div className="mb-5">

@@ -18,6 +18,7 @@ export const RoomDetail: React.FC<RoomDetailProps> = ({
   const [room, setRoom] = useState<ReadingRoom | undefined>(undefined);
   const [members, setMembers] = useState<RoomMemberActivity[]>([]);
   const [reflections, setReflections] = useState<Reflection[]>([]);
+  const [selectedReflectionTag, setSelectedReflectionTag] = useState<string>('');
   const [mobileTab, setMobileTab] = useState<'progress' | 'reflections'>('progress');
 
   // Ambient sound simulation
@@ -30,10 +31,13 @@ export const RoomDetail: React.FC<RoomDetailProps> = ({
   const [isHeningModeChecked, setIsHeningModeChecked] = useState<boolean>(true);
   const [replyingToId, setReplyingToId] = useState<string | null>(null);
   const [replyText, setReplyText] = useState<string>('');
+  const [expandedReplyIds, setExpandedReplyIds] = useState<Set<string>>(() => new Set());
 
   useEffect(() => {
     const r = dataService.getRoomById(roomId) || dataService.getRooms()[0];
     setRoom(r);
+    setSelectedReflectionTag('');
+    setExpandedReplyIds(new Set());
     if (r) {
       setAmbientSound(r.ambientSound || 'Hujan Rintik di Hutan');
       setMembers(dataService.getRoomActivities(r.id));
@@ -85,6 +89,18 @@ export const RoomDetail: React.FC<RoomDetailProps> = ({
     onShowToast('Tanggapan santai berhasil dikirim.');
   };
 
+  const handleToggleReplies = (refId: string) => {
+    setExpandedReplyIds((current) => {
+      const next = new Set(current);
+      if (next.has(refId)) {
+        next.delete(refId);
+      } else {
+        next.add(refId);
+      }
+      return next;
+    });
+  };
+
   const handleQuoteInsert = () => {
     setQuoteRef(
       '“Hal yang berada di bawah kendali kita sangatlah terbatas, yakni pikiran kita, pertimbangan kita...”'
@@ -105,6 +121,13 @@ export const RoomDetail: React.FC<RoomDetailProps> = ({
         : 'Mode hening privat diaktifkan: progres baca Anda disembunyikan.'
     );
   };
+
+  const reflectionTags = Array.from(
+    new Set(reflections.map((reflection) => reflection.tag).filter((tag): tag is string => Boolean(tag)))
+  );
+  const filteredReflections = selectedReflectionTag
+    ? reflections.filter((reflection) => reflection.tag === selectedReflectionTag)
+    : reflections;
 
   return (
     <div className="w-full max-w-[1240px] mx-auto px-4 sm:px-6 md:px-8 pt-4 flex flex-col gap-6 pb-24 md:pb-12">
@@ -529,9 +552,37 @@ export const RoomDetail: React.FC<RoomDetailProps> = ({
             </p>
           </div>
 
+          {/* Reflection Tag Filter */}
+          <div className="flex items-center justify-between gap-3 flex-wrap rounded-xl bg-surface-container-lowest p-3 border border-outline-variant/30">
+            <label htmlFor="reflection-tag-filter" className="text-xs font-semibold text-on-surface">
+              Filter berdasarkan tag
+            </label>
+            <select
+              id="reflection-tag-filter"
+              aria-label="Filter refleksi berdasarkan tag"
+              value={selectedReflectionTag}
+              onChange={(e) => setSelectedReflectionTag(e.target.value)}
+              className="min-w-40 rounded-lg bg-surface-container-low border border-outline-variant/40 px-3 py-2 text-xs text-on-surface focus:outline-none focus:border-primary"
+            >
+              <option value="">Semua tag ({reflections.length})</option>
+              {reflectionTags.map((tag) => (
+                <option key={tag} value={tag}>
+                  {tag} ({reflections.filter((reflection) => reflection.tag === tag).length})
+                </option>
+              ))}
+            </select>
+          </div>
+
           {/* Reflections Stream */}
           <div className="flex flex-col gap-3.5">
-            {reflections.map((ref) => (
+            {filteredReflections.length === 0 && (
+              <p className="rounded-xl border border-dashed border-outline-variant/50 bg-surface-container-lowest p-4 text-center text-xs text-on-surface-variant">
+                {selectedReflectionTag
+                  ? 'Tidak ada refleksi dengan tag ini.'
+                  : 'Belum ada refleksi di ruangan ini.'}
+              </p>
+            )}
+            {filteredReflections.map((ref) => (
               <article
                 key={ref.id}
                 className="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 shadow-xs relative pl-4 border-l-4 border-l-primary-container"
@@ -559,7 +610,11 @@ export const RoomDetail: React.FC<RoomDetailProps> = ({
 
                 {/* Replies if any */}
                 {ref.replies && ref.replies.length > 0 && (
-                  <div className="mt-2.5 pt-2 border-t border-outline-variant/15 space-y-2">
+                  <div
+                    id={`replies-${ref.id}`}
+                    hidden={!expandedReplyIds.has(ref.id)}
+                    className="mt-2.5 pt-2 border-t border-outline-variant/15 space-y-2"
+                  >
                     {ref.replies.map((rep) => (
                       <div
                         key={rep.id}
@@ -602,6 +657,23 @@ export const RoomDetail: React.FC<RoomDetailProps> = ({
 
                 {/* Subtle Interactions */}
                 <div className="flex items-center gap-4 mt-3 pt-2.5 border-t border-outline-variant/20 text-xs text-secondary font-medium">
+                  {ref.replies && ref.replies.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => handleToggleReplies(ref.id)}
+                      aria-expanded={expandedReplyIds.has(ref.id)}
+                      aria-controls={`replies-${ref.id}`}
+                      className="flex items-center gap-1 hover:text-primary transition cursor-pointer"
+                    >
+                      <span className="material-symbols-outlined text-base">
+                        {expandedReplyIds.has(ref.id) ? 'expand_less' : 'expand_more'}
+                      </span>
+                      <span>
+                        {expandedReplyIds.has(ref.id) ? 'Sembunyikan diskusi' : 'Lihat diskusi'} (
+                        {ref.replies.length})
+                      </span>
+                    </button>
+                  )}
                   <button
                     onClick={() => handleToggleLike(ref.id)}
                     className="flex items-center gap-1 hover:text-primary transition group cursor-pointer"

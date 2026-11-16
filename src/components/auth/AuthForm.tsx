@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 
 type AuthMode = 'login' | 'signup';
@@ -18,6 +18,44 @@ export default function AuthForm({
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setMode(initialMode);
+    setMessage('');
+  }, [initialMode]);
+
+  function getAuthErrorMessage(error: unknown, authMode: AuthMode): string {
+    if (!(error instanceof Error)) {
+      return 'Terjadi kesalahan. Silakan coba lagi.';
+    }
+
+    const normalizedMessage = error.message.toLowerCase();
+
+    if (
+      authMode === 'signup' &&
+      (normalizedMessage.includes('signups not allowed') ||
+        normalizedMessage.includes('signup is disabled'))
+    ) {
+      return 'Pendaftaran akun baru sedang dinonaktifkan di Supabase. Aktifkan opsi pendaftaran pengguna baru pada pengaturan Authentication proyek.';
+    }
+
+    if (
+      authMode === 'signup' &&
+      (normalizedMessage.includes('user already registered') ||
+        normalizedMessage.includes('user already exists'))
+    ) {
+      return 'Email ini sudah terdaftar. Silakan masuk menggunakan akun tersebut.';
+    }
+
+    if (
+      authMode === 'login' &&
+      normalizedMessage.includes('invalid login credentials')
+    ) {
+      return 'Email atau kata sandi tidak cocok.';
+    }
+
+    return error.message || 'Terjadi kesalahan. Silakan coba lagi.';
+  }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -53,11 +91,7 @@ export default function AuthForm({
         onSuccess?.();
       }
     } catch (error) {
-      setMessage(
-        error instanceof Error
-          ? error.message
-          : 'Terjadi kesalahan. Silakan coba lagi.'
-      );
+      setMessage(getAuthErrorMessage(error, mode));
     } finally {
       setLoading(false);
     }
