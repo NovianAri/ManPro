@@ -10,6 +10,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ currentPath, onNavigate })
   const isLibrary = currentPath.startsWith('/library') || currentPath.startsWith('/books');
   const isRoom = currentPath.startsWith('/rooms');
   const isTracker = currentPath.startsWith('/tracker');
+  const isFriends = currentPath.startsWith('/friends');
 
   return (
     <nav
@@ -53,6 +54,17 @@ export const BottomNav: React.FC<BottomNavProps> = ({ currentPath, onNavigate })
           menu_book
         </span>
         <span className="text-[11px] font-medium mt-0.5">Room</span>
+      </button>
+
+      {/* Friends */}
+      <button
+        onClick={() => onNavigate('/friends')}
+        className={`flex flex-col items-center justify-center py-1 transition-all duration-150 active:scale-90 cursor-pointer ${
+          isFriends ? 'text-primary font-bold' : 'text-on-surface-variant hover:text-primary'
+        }`}
+      >
+        <span className={`material-symbols-outlined text-2xl ${isFriends ? 'material-symbols-fill' : ''}`}>group_add</span>
+        <span className="text-[11px] font-medium mt-0.5">Friends</span>
       </button>
 
       {/* Tracker */}

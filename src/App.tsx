@@ -17,6 +17,7 @@ import { Tracker } from './pages/Tracker';
 import { RoomDiscovery } from './pages/RoomDiscovery';
 import { RoomDetail } from './pages/RoomDetail';
 import { Settings } from './pages/Settings';
+import { Friends } from './pages/Friends';
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState<string>(() => {
@@ -214,12 +215,17 @@ export default function App() {
       );
     }
 
-    // 7. Settings: /settings or /pengaturan
+    // 7. Friends: /friends
+    if (currentPath === '/friends') {
+      return <Friends onNavigate={navigateTo} onShowToast={showToast} />;
+    }
+
+    // 8. Settings: /settings or /pengaturan
     if (currentPath === '/settings' || currentPath === '/pengaturan') {
       return <Settings onNavigate={navigateTo} onShowToast={showToast} />;
     }
 
-    // 8. Default: Home Dashboard (/ or /home or /beranda)
+    // 9. Default: Home Dashboard (/ or /home or /beranda)
     return (
       <Home
         onNavigate={navigateTo}
