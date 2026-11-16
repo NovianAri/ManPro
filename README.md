@@ -29,3 +29,9 @@ To allow new accounts, enable email authentication and the option to allow new u
 the Supabase project's Authentication settings. If email confirmation is enabled, configure the
 project's Site URL and allowed redirect URLs for both the local development origin and deployed
 app URL. Confirmed and existing users continue to use the same login flow.
+
+## RumaBaca feature development
+
+See [FEATURE_ROADMAP.md](./FEATURE_ROADMAP.md) for the current implementation snapshot and development sequence.
+
+The Add Friends feature requires the SQL migration at `supabase/migrations/202611160001_add_friends.sql`. Apply it in the Supabase SQL Editor before using the `/friends` page.

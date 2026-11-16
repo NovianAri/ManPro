@@ -14,6 +14,7 @@ export default function AuthForm({
   onSuccess,
 }: AuthFormProps) {
   const [mode, setMode] = useState<AuthMode>(initialMode);
+  const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
@@ -67,6 +68,7 @@ export default function AuthForm({
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
+          options: { data: { display_name: displayName.trim() || email.trim().split('@')[0] } },
         });
 
         if (error) throw error;
@@ -100,6 +102,20 @@ export default function AuthForm({
   return (
     <section className="w-full">
       <form onSubmit={handleSubmit} className="space-y-4">
+        {mode === 'signup' && (
+          <div>
+            <label htmlFor="auth-display-name" className="mb-2 block text-sm font-medium">Nama tampilan</label>
+            <input
+              id="auth-display-name"
+              type="text"
+              autoComplete="name"
+              value={displayName}
+              onChange={(e) => setDisplayName(e.target.value)}
+              className="w-full rounded-xl border border-[#d5e0d2] bg-white px-4 py-3 outline-none transition focus:border-[#52765b] focus:ring-2 focus:ring-[#52765b]/15"
+              placeholder="Nama yang terlihat oleh teman"
+            />
+          </div>
+        )}
         <div>
           <label htmlFor="auth-email" className="mb-2 block text-sm font-medium">
             Email

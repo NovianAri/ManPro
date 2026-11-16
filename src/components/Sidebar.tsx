@@ -11,6 +11,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentPath, onNavigate, onSta
   const isLibrary = currentPath.startsWith('/library') || currentPath.startsWith('/books');
   const isRoom = currentPath.startsWith('/rooms');
   const isTracker = currentPath.startsWith('/tracker');
+  const isFriends = currentPath.startsWith('/friends');
   const isSettings = currentPath === '/settings';
 
   return (
@@ -77,6 +78,19 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentPath, onNavigate, onSta
               menu_book
             </span>
             <span className="text-sm">Reading Room</span>
+          </button>
+
+          {/* Add Friends */}
+          <button
+            onClick={() => onNavigate('/friends')}
+            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-150 active:scale-[0.98] text-left cursor-pointer ${
+              isFriends
+                ? 'bg-primary text-on-primary font-semibold shadow-sm'
+                : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
+            }`}
+          >
+            <span className={`material-symbols-outlined text-[20px] ${isFriends ? 'material-symbols-fill' : ''}`}>group_add</span>
+            <span className="text-sm">Add Friends</span>
           </button>
 
           {/* Reading Tracker */}
